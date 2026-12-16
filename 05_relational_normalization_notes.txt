@@ -1,0 +1,29 @@
+SHOPSPHERE RELATIONAL DESIGN NOTES (technical companion; report writer may reuse)
+
+Core relation/key summary:
+Customers(customer_id PK, customer_name, email UNIQUE nullable, phone, city, registration_date)
+Categories(category_id PK, category_name UNIQUE NOT NULL, description)
+Products(product_id PK, product_name, category_id FK, description, price, stock, reorder_level, is_active, warranty_months)
+Orders(order_id PK, customer_id FK, order_date, status, shipping_fee, discount_amount)
+Order_Items(order_item_id PK, order_id FK, product_id FK, quantity, unit_price, UNIQUE(order_id,product_id))
+Payments(payment_id PK, order_id FK, payment_date, amount, payment_method, payment_status, transaction_reference UNIQUE nullable)
+Shipments(shipment_id PK, order_id FK, courier_name, tracking_number UNIQUE nullable, shipped_at, delivered_at, shipment_status)
+Returns(return_id PK, (order_id,product_id) composite FK to Order_Items, return_quantity, return_date, reason, return_status)
+
+Functional dependencies (representative):
+customer_id -> customer_name,email,phone,city,registration_date; email -> customer_id and remaining customer attributes when email is non-NULL and unique.
+category_id -> category_name,description; category_name -> category_id,description.
+product_id -> product_name,category_id,description,price,stock,reorder_level,is_active,warranty_months.
+order_id -> customer_id,order_date,status,shipping_fee,discount_amount.
+order_item_id -> order_id,product_id,quantity,unit_price; (order_id,product_id) -> order_item_id,quantity,unit_price due to unique constraint.
+payment_id -> payment attributes; shipment_id -> shipment attributes; return_id -> return attributes.
+
+Relational algebra:
+Active products: sigma(is_active=1)(Products)
+Product names/prices: pi(product_name,price)(Products)
+Category/product listing: Categories join Categories.category_id=Products.category_id Products
+Customers with no orders: Customers − pi(customer attributes)(Customers join Orders)
+
+Normalization: tables are designed with atomic values (1NF). Non-key attributes depend on the whole key, not a proper subset (2NF; Order_Items uses a surrogate PK but also enforces order/product uniqueness). No modeled non-key attribute determines another non-key attribute in the intended dependencies (3NF); candidate-key determinants are keys (BCNF for listed dependencies). Category details are separated from Products, and order-line historical unit_price is stored on Order_Items rather than relying on current Products.price. No decomposition is performed from these relations, so the design is lossless as modeled; FK dependencies preserve relationship joins. The unique email is nullable; MySQL permits multiple NULLs in a UNIQUE index.
+
+Data policy: qualifying sales/revenue queries use Delivered orders; merchandise revenue = quantity*recorded unit_price, excludes shipping and discounts unless query explicitly subtracts discount. Collected payment totals count Successful payment attempts only. Return rows are tracked separately; no refund amount is modeled, so net-of-refund revenue is not inferred.
