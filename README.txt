@@ -1,19 +1,126 @@
-ShopSphere final technical project bundle (MySQL 8.0+)
+# 🛒 ShopSphere
+### E-Commerce Order & Inventory Management System
 
-FILES
-01_schema_and_data.sql — destructive clean install, eight tables, constraints, 20/5/30/40/80/40/25/10 sample rows, two views and required Products ALTER.
-02_30_SQL_Tasks.sql — solutions/demonstrations for the assignment's 30 SQL task bank.
-03_security_grant_revoke.sql — scoped test account GRANT/REVOKE demonstration (set/change password, then verify with a separate connection).
-04_integrity_testing.sql — documented invalid statements (commented so they do not abort script) and integrity checks.
-05_relational_normalization_notes.txt — functional dependencies, relational algebra, normalization and revenue policies.
+ShopSphere is a Database Management System (DBMS) project designed to manage the core operations of an e-commerce platform, including customer information, product catalogs, order processing, payments, shipments, and product returns.
 
-RUN ORDER
-1) Back up existing ShopSphere first: 01_schema_and_data.sql drops/recreates it.
-2) Open 01_schema_and_data.sql in Workbench and execute. Confirm final counts in output.
-3) Execute 02_30_SQL_Tasks.sql. Task 29 INTERSECT requires MySQL 8.0.31+; use the commented equivalent on earlier versions.
-4) Run 03_security_grant_revoke.sql as admin, change the example password, then verify permissions in a second Workbench connection as the created user.
-5) Run 04_integrity_testing.sql. Uncomment invalid statements one at a time to observe expected constraint errors; don't run them all as one batch.
-6) Create/export your ER diagram from the implemented schema in Workbench. This is the remaining graphical deliverable.
+The project focuses on designing and implementing a relational database using **MySQL**, with an emphasis on data integrity, structured relationships, SQL operations, and efficient data retrieval.
 
-Sample counts are seeded to exceed assignment minima: Customers 20, Categories 5, Products 30, Orders 40, Order_Items 80, Payments 40, Shipments 25, Returns 10.
-The bundle contains executable SQL and reproducible data; it does not fabricate screenshots or query-result PDFs. Capture actual outputs from your own Workbench if your instructor's submission format asks for evidence.
+## 🎯 Project Objectives
+
+- Design a structured relational database for an e-commerce platform.
+- Manage customer, product, and order information.
+- Maintain relationships between multiple entities using primary and foreign keys.
+- Implement database constraints to ensure data integrity.
+- Retrieve meaningful information using SQL queries and views.
+- Understand real-world database design and management concepts.
+
+## 🛠️ Technologies Used
+
+- **Database:** MySQL
+- **Database Management Tool:** MySQL Workbench
+- **Language:** SQL
+
+## 🗄️ Database Structure
+
+The project consists of eight interconnected tables:
+
+| Table | Description |
+|---|---|
+| Customers | Stores customer details |
+| Categories | Maintains product categories |
+| Products | Stores product and inventory information |
+| Orders | Records customer orders |
+| Order_Items | Stores individual items associated with orders |
+| Payments | Maintains payment information |
+| Shipments | Tracks order shipment details |
+| Returns | Manages product return records |
+
+## 🔗 Key Database Relationships
+
+- Customers and Orders: One-to-Many
+- Categories and Products: One-to-Many
+- Orders and Products: Many-to-Many, implemented through Order_Items
+- Orders and Payments: Linked through order references
+- Orders and Shipments: Linked through order references
+- Orders and Returns: Linked through order references
+
+## 💡 SQL Concepts Implemented
+
+- DDL (Data Definition Language)
+- DML (Data Manipulation Language)
+- DQL (Data Query Language)
+- Primary Keys and Foreign Keys
+- NOT NULL, UNIQUE and CHECK constraints
+- Table relationships
+- JOIN operations
+- Subqueries
+- Aggregate functions
+- GROUP BY and HAVING
+- SQL Views
+
+## 👁️ Database Views
+
+The project includes two views:
+
+**1. `vw_order_summary`**
+Provides a summarized representation of order-related information.
+
+**2. `vw_product_catalog`**
+Provides a structured view of product catalog information.
+
+## ⚙️ How to Run the Project
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/navyanarang51/ShopSphere.git
+   ```
+
+2. Open MySQL Workbench.
+
+3. Connect to your MySQL server.
+
+4. Open the SQL script files included in the repository.
+
+5. Execute the scripts in the appropriate order to create the database, tables, relationships, and views.
+
+6. Run the SQL queries to explore the database functionality.
+
+## 📂 Project Structure
+
+```text
+ShopSphere/
+│
+├── SQL/
+│   ├── database_creation.sql
+│   ├── table_creation.sql
+│   ├── insert_data.sql
+│   ├── queries.sql
+│   └── views.sql
+│
+├── Documentation/
+│   └── Project_Report.pdf
+│
+├── ER_Diagram/
+│   └── er_diagram.png
+│
+└── README.md
+```
+
+*Note: The folder and file names above are a suggested structure. Adjust them to match the actual repository.*
+
+## 🎓 Learning Outcomes
+
+Through ShopSphere, I explored relational database design, SQL query writing, entity relationships, data integrity, and the practical implementation of database management concepts in an e-commerce use case.
+
+## 👩‍💻 Author
+
+**Navya Narang**
+
+B.Tech Computer Science Engineering
+
+GitHub: [@navyanarang51](https://github.com/navyanarang51)
+
+---
+
+*ShopSphere | Database Management System Project*
